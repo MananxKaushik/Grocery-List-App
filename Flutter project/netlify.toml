@@ -1,0 +1,49 @@
+[build]
+  # Build command for Flutter web
+  command = "flutter build web --release"
+  
+  # Directory to publish (Flutter web build output)
+  publish = "build/web"
+
+[build.environment]
+  # Flutter version (adjust as needed)
+  FLUTTER_VERSION = "3.24.0"
+
+[[redirects]]
+  # Handle client-side routing for Flutter web
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production]
+  command = "flutter build web --release"
+
+[context.deploy-preview]
+  command = "flutter build web"
+
+[context.branch-deploy]
+  command = "flutter build web"
+
+# Headers for better performance and security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
